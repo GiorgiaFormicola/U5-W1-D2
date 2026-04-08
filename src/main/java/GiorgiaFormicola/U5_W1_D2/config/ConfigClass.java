@@ -4,13 +4,17 @@ import GiorgiaFormicola.U5_W1_D2.entities.Drink;
 import GiorgiaFormicola.U5_W1_D2.entities.Pizza;
 import GiorgiaFormicola.U5_W1_D2.entities.Table;
 import GiorgiaFormicola.U5_W1_D2.entities.Topping;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 
 import java.util.ArrayList;
 import java.util.List;
 
+
 @Configuration
+@PropertySource("application.properties")
 public class ConfigClass {
     @Bean
     public Drink getLemonade() {
@@ -120,6 +124,11 @@ public class ConfigClass {
     @Bean
     List<Table> getTablesList(List<Table> tablesList) {
         return tablesList;
+    }
+
+    @Bean
+    double getCoverCharge(@Value("${pizzeria.coverCharge}") double coverCharge) {
+        return coverCharge;
     }
 
 }
