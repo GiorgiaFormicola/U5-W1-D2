@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
+import org.springframework.context.annotation.Scope;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -82,16 +83,19 @@ public class ConfigClass {
     }
 
     @Bean
+    @Scope("prototype")
     public Pizza getMargheritaPizza() {
         return new Pizza(1104, 4.99, getMargheritaToppings());
     }
 
     @Bean
+    @Scope("prototype")
     public Pizza getHawaiianPizza() {
         return new Pizza(1024, 6.49, getHawaiianToppings());
     }
 
     @Bean
+    @Scope("prototype")
     public Pizza getSalamiPizza() {
         return new Pizza(1160, 5.99, getSalamiToppings());
     }

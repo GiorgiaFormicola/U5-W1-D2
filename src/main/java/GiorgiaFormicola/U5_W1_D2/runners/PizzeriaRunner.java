@@ -3,6 +3,7 @@ package GiorgiaFormicola.U5_W1_D2.runners;
 import GiorgiaFormicola.U5_W1_D2.entities.*;
 import GiorgiaFormicola.U5_W1_D2.enums.TableState;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -13,20 +14,26 @@ import java.util.List;
 public class PizzeriaRunner implements CommandLineRunner {
     private final Menu menu;
     private final List<Table> tablesList;
-    private final Pizza getMargheritaPizza;
-    private final Pizza getSalamiPizza;
-    private final Drink getWater;
-    private final Drink getLemonade;
+    private final ConfigurableApplicationContext context;
+    /* private final Pizza getMargheritaPizza;
+     private final Pizza getSalamiPizza;
+     private final Drink getWater;
+     private final Drink getLemonade;*/
     private final double coverCharge;
+    /*private final Topping getOnions;
+    private final Topping getSalami;*/
 
-    public PizzeriaRunner(Menu menu, List<Table> tablesList, Pizza getMargheritaPizza, Pizza getSalamiPizza, Drink getWater, Drink getLemonade, double coverCharge) {
+    public PizzeriaRunner(Menu menu, List<Table> tablesList, ConfigurableApplicationContext context, Pizza getMargheritaPizza, Pizza getSalamiPizza, Drink getWater, Drink getLemonade, double coverCharge, Topping getOnions, Topping getSalami) {
         this.menu = menu;
         this.tablesList = tablesList;
-        this.getMargheritaPizza = getMargheritaPizza;
+        this.context = context;
+        /*this.getMargheritaPizza = getMargheritaPizza;
         this.getSalamiPizza = getSalamiPizza;
         this.getWater = getWater;
-        this.getLemonade = getLemonade;
+        this.getLemonade = getLemonade;*/
         this.coverCharge = coverCharge;
+     /*   this.getOnions = getOnions;
+        this.getSalami = getSalami;*/
     }
 
     @Override
@@ -36,19 +43,16 @@ public class PizzeriaRunner implements CommandLineRunner {
         if (availableTables.isEmpty()) System.out.println("No tables available for 5 people");
         else {
             Table assignedTable = availableTables.getFirst();
-            List<MenuItem> ordersList = new ArrayList<>(List.of(getMargheritaPizza, getSalamiPizza, getWater, getLemonade));
-            Order order = new Order(5, assignedTable, ordersList);
-            System.out.println("ORDER NUMBER " + order.getNumber());
-            System.out.println("Capture Time = " + order.getCaptureTime());
-            System.out.println("Covers = " + order.getCovers());
-            System.out.println("Table = " + order.getTable().getNumber());
-            System.out.println("-".repeat(32) + " ORDER " + "-".repeat(31));
-            System.out.println("ITEM" + " ".repeat(70 - "Item".length() - ("Calories    Price").length()) + "CALORIES    PRICE");
-            order.getOrderList().forEach(MenuItem::printItem);
-            System.out.println("-".repeat(32) + " BILL " + "-".repeat(32));
-            System.out.println(" ".repeat(55) + "TOTAL = " + order.getPricesSum() + " $");
-            System.out.println(" ".repeat(49) + "COVER FEE = " + order.getCovers() + " x " + coverCharge + " $");
-            System.out.println(" ".repeat(43) + "TOTAL + COVER FEE = " + order.getTotalAmount(coverCharge) + " $");
+            Pizza customPizza = context.getBean("getMargheritaPizza", Pizza.class);
+            System.out.println(customPizza);
+            customPizza.addTopping(context.getBean("getOnions", Topping.class));
+            customPizza.addTopping(context.getBean("getSalami", Topping.class));
+            customPizza.removeTopping(context.getBean("getTomato", Topping.class));
+            System.out.println(customPizza);
+            System.out.println(customPizza.getExtraToppingsList());
+            List<MenuItem> orderList = new ArrayList<>(List.<MenuItem>of(context.getBean("getMargheritaPizza", Pizza.class), context.getBean("getSalamiPizza", Pizza.class), context.getBean("getWater", Drink.class), customPizza));
+            Order order = new Order(5, assignedTable, orderList);
+            order.print(coverCharge);
         }
     }
 

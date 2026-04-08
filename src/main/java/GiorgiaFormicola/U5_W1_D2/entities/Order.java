@@ -51,4 +51,33 @@ public class Order {
         return bd.doubleValue();
     }
 
+    public void print(double coverCharge) {
+        System.out.println("ORDER NUMBER " + number);
+        System.out.println("Capture Time = " + captureTime);
+        System.out.println("Covers = " + covers);
+        System.out.println("Table = " + table.getNumber());
+        System.out.println("-".repeat(32) + " ORDER " + "-".repeat(31));
+        System.out.println("ITEM" + " ".repeat(70 - "Item".length() - ("Calories    Price").length()) + "CALORIES    PRICE");
+        getOrderList().forEach(menuItem -> {
+            menuItem.printItem();
+            if (menuItem instanceof Pizza) {
+                Pizza pizza = (Pizza) menuItem;
+                if (!pizza.getExtraToppingsList().isEmpty()) {
+                    pizza.getExtraToppingsList().forEach(topping -> {
+                        System.out.println("   + " + topping.getName() + " ".repeat(55) + topping.getPrice());
+                    });
+                }
+                if (!pizza.getRemovedToppingsList().isEmpty()) {
+                    pizza.getRemovedToppingsList().forEach(topping -> {
+                        System.out.println("   - " + topping.getName() + " ".repeat(55) + topping.getPrice());
+                    });
+                }
+            }
+        });
+        System.out.println("-".repeat(32) + " BILL " + "-".repeat(32));
+        System.out.println(" ".repeat(55) + "TOTAL = " + getPricesSum() + " $");
+        System.out.println(" ".repeat(49) + "COVER FEE = " + covers + " x " + coverCharge + " $");
+        System.out.println(" ".repeat(43) + "TOTAL + COVER FEE = " + getTotalAmount(coverCharge) + " $");
+    }
+
 }

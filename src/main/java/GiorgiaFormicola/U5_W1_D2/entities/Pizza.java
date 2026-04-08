@@ -26,11 +26,13 @@ public class Pizza extends MenuItem {
     public void addTopping(Topping topping) {
         extraToppingsList.add(topping);
         this.setPrice(this.getPrice() + topping.getPrice());
+        this.setCalories(this.getCalories() + topping.getCalories());
     }
 
     public void removeTopping(Topping topping) {
         removedToppingsList.add(topping);
         this.setPrice(this.getPrice() - topping.getPrice());
+        this.setCalories(this.getCalories() - topping.getCalories());
     }
 
     public String getPizzaFlavour() {
