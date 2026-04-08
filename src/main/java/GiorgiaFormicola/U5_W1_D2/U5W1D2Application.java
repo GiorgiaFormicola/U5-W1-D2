@@ -1,6 +1,5 @@
 package GiorgiaFormicola.U5_W1_D2;
 
-import GiorgiaFormicola.U5_W1_D2.entities.Menu;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -12,8 +11,8 @@ public class U5W1D2Application {
 
         ConfigurableApplicationContext context = SpringApplication.run(U5W1D2Application.class, args);
         /*AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(U5W1D2Application.class);*/
-        Menu menu = context.getBean(Menu.class);
-        menu.print();
+       /* Menu menu = context.getBean(Menu.class);
+        menu.print();*/
     }
 
 }
