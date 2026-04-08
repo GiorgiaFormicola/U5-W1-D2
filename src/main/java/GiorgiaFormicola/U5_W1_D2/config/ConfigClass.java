@@ -2,6 +2,7 @@ package GiorgiaFormicola.U5_W1_D2.config;
 
 import GiorgiaFormicola.U5_W1_D2.entities.Drink;
 import GiorgiaFormicola.U5_W1_D2.entities.Pizza;
+import GiorgiaFormicola.U5_W1_D2.entities.Table;
 import GiorgiaFormicola.U5_W1_D2.entities.Topping;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -91,8 +92,34 @@ public class ConfigClass {
         return new Pizza(1160, 5.99, getSalamiToppings());
     }
 
-    /*@Bean
-    public Menu getMenu(List<Pizza> pizzasList, List<Topping> toppingsList, List<Drink> drinkList) {
-        return new Menu(pizzasList, toppingsList, drinkList);
-    }*/
+    @Bean
+    public Table getTable1() {
+        return new Table(1, 4);
+    }
+
+    @Bean
+    public Table getTable2() {
+        return new Table(2, 8);
+    }
+
+    @Bean
+    public Table getTable3() {
+        return new Table(3, 10);
+    }
+
+    @Bean
+    public Table getTable4() {
+        return new Table(5, 6);
+    }
+
+    @Bean
+    public Table getTable5() {
+        return new Table(6, 2);
+    }
+
+    @Bean
+    List<Table> getTablesList(List<Table> tablesList) {
+        return tablesList;
+    }
+
 }

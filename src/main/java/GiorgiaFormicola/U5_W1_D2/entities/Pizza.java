@@ -3,6 +3,7 @@ package GiorgiaFormicola.U5_W1_D2.entities;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -10,16 +11,26 @@ import java.util.stream.Collectors;
 @Setter
 public class Pizza extends MenuItem {
     private List<Topping> toppingsList;
+    private List<Topping> extraToppingsList;
+    private List<Topping> removedToppingsList;
 
     public Pizza(int calories, double price, List<Topping> toppingsList) {
         this.toppingsList = toppingsList;
+        this.extraToppingsList = new ArrayList<>();
+        this.removedToppingsList = new ArrayList<>();
         super(calories, price);
         String pizzaFlavour = this.getPizzaFlavour();
         this.setName(pizzaFlavour);
     }
 
     public void addTopping(Topping topping) {
-        toppingsList.add(topping);
+        extraToppingsList.add(topping);
+        this.setPrice(this.getPrice() + topping.getPrice());
+    }
+
+    public void removeTopping(Topping topping) {
+        removedToppingsList.add(topping);
+        this.setPrice(this.getPrice() - topping.getPrice());
     }
 
     public String getPizzaFlavour() {
