@@ -15,25 +15,13 @@ public class PizzeriaRunner implements CommandLineRunner {
     private final Menu menu;
     private final List<Table> tablesList;
     private final ConfigurableApplicationContext context;
-    /* private final Pizza getMargheritaPizza;
-     private final Pizza getSalamiPizza;
-     private final Drink getWater;
-     private final Drink getLemonade;*/
     private final double coverCharge;
-    /*private final Topping getOnions;
-    private final Topping getSalami;*/
 
-    public PizzeriaRunner(Menu menu, List<Table> tablesList, ConfigurableApplicationContext context, Pizza getMargheritaPizza, Pizza getSalamiPizza, Drink getWater, Drink getLemonade, double coverCharge, Topping getOnions, Topping getSalami) {
+    public PizzeriaRunner(Menu menu, List<Table> tablesList, ConfigurableApplicationContext context, double coverCharge) {
         this.menu = menu;
         this.tablesList = tablesList;
         this.context = context;
-        /*this.getMargheritaPizza = getMargheritaPizza;
-        this.getSalamiPizza = getSalamiPizza;
-        this.getWater = getWater;
-        this.getLemonade = getLemonade;*/
         this.coverCharge = coverCharge;
-     /*   this.getOnions = getOnions;
-        this.getSalami = getSalami;*/
     }
 
     @Override
